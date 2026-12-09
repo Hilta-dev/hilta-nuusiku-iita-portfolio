@@ -56,15 +56,13 @@ function Hero() {
   return (
     <section id="home" className="hero section-shell">
       <div className="hero-copy">
-        
         <h1>Hilta Nuusiku Iita</h1>
-        <h2>Computer Science Student <span>,</span> Aspiring Software Developer</h2>
+        <h2>Computer Science Student <span>·</span> Aspiring Software Developer</h2>
         <p className="hero-text">
           Building practical software solutions while exploring backend development,
           AI applications, databases, and emerging technologies.
         </p>
-        
-       
+      </div>
 
       <div className="hero-visual" aria-hidden="true">
         <div className="orb orb-one" />
@@ -79,8 +77,6 @@ function Hero() {
             <span><b>05</b> &#125;</span>
           </div>
         </div>
-        
-      </div>
       </div>
     </section>
   );
@@ -133,7 +129,7 @@ function Skills() {
   );
 }
 
-function ProjectCard({ project }) {
+function ProjectCard({ project, index }) {
   const isProgress = project.status === "In Progress";
   return (
     <article className={`project-card ${project.featured ? "featured" : ""}`}>
@@ -141,7 +137,7 @@ function ProjectCard({ project }) {
         <span className={`project-status ${isProgress ? "progress" : "complete"}`}>
           <span /> {project.status}
         </span>
-        <span className="project-number">{project.featured ? "1" : "2"}</span>
+        <span className="project-number">{index + 1}</span>
       </div>
       <p className="project-eyebrow">{project.eyebrow}</p>
       <h3>{project.title}</h3>
@@ -174,9 +170,7 @@ function ProjectCard({ project }) {
           <a className="button secondary small" href={project.demo} target="_blank" rel="noreferrer">
             {project.demoLabel} <ArrowUpRight size={15} />
           </a>
-        ) : (
-          <span className="link-placeholder">https://github.com/Hilta-dev</span>
-        )}
+        ) : null}
       </div>
     </article>
   );
@@ -191,7 +185,9 @@ function Projects() {
         text="A small but intentional collection. More projects will be added as I build them."
       />
       <div className="projects-grid">
-        {projects.map((project) => <ProjectCard key={project.id} project={project} />)}
+        {projects.map((project, index) => (
+          <ProjectCard key={project.id} project={project} index={index} />
+        ))}
       </div>
     </section>
   );
@@ -215,20 +211,54 @@ function Education() {
 }
 
 function Hackathons() {
+  // hackathons part
+  const achievements = [
+    {
+      label: "Submitted",
+      title: "IBM TechXchange Dev Day 2026",
+      text: (
+        <>
+          Participated in the hackathon (solo) experience and developed <strong>CodeSentry</strong>,
+          an AI-assisted developer tool focused on code and database-related review.
+        </>
+      )
+    },
+    {
+      label: "Submitted",
+      title: "Meta Global AI Developer Hackathon 2026",
+      text: (
+        <>
+          Built <strong>Nawa</strong>, a voice first assistant that helps small traders in Namibia
+          manage sales, stock and customer debts.
+        </>
+      )
+    },
+    {
+      label: "In Progress",
+      title: "SLAY HACKS 2026",
+      text: (
+        <>
+          Building <strong>STRUCTURA</strong>, a 3D data structures playground with an AI tutor.
+        </>
+      )
+    }
+  ];
+
   return (
     <section id="hackathons" className="section-shell section">
       <SectionHeading eyebrow="5. Hackathons & Achievements" title="Learning beyond the classroom" />
-      <div className="achievement-card">
-        <div className="achievement-icon"><Sparkles size={23} /></div>
-        <div>
-          <p className="eyebrow">Submitted</p>
-          <h3>IBM TechXchange Dev Day 2026</h3>
-          <p>
-            Participated in the hackathon (solo) experience and developed <strong>CodeSentry</strong>,
-            an AI-assisted developer tool focused on code and database-related review.
-          </p>
-        </div>
-        </div>
+      <div className="achievements-list">
+        {achievements.map((item) => (
+          <div className="achievement-card" key={item.title}>
+            <div className="achievement-icon"><Sparkles size={23} /></div>
+            <div>
+              <p className="eyebrow">{item.label}</p>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </div>
+          </div>
+        ))}
+      </div>
     </section>
   );
 }
@@ -237,8 +267,8 @@ function Learning() {
   return (
     <section id="learning" className="section-shell section tinted">
       <SectionHeading
-        
-        title="What I’m exploring next -> "
+        eyebrow="6. Currently Learning"
+        title="What I’m exploring next"
         text="Areas I am actively developing my understanding of."
       />
       <div className="learning-grid">

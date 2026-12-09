@@ -123,6 +123,7 @@ button { font: inherit; }
 .timeline-card h3, .achievement-card h3 { margin: 0 0 5px; font-size: 21px; letter-spacing: -.025em; }
 .timeline-card p:not(.eyebrow), .achievement-card p:not(.eyebrow) { color: var(--muted); margin: 0 0 5px; }
 .muted { color: var(--muted); font-size: 12px; }
+.achievements-list { display: grid; gap: 12px; }
 .achievement-card { align-items: center; }
 .achievement-card > div:nth-child(2) { flex: 1; }
 .text-link { display: inline-flex; align-items: center; gap: 6px; color: var(--accent); font-size: 12px; font-weight: 750; white-space: nowrap; }
